@@ -1,0 +1,76 @@
+version: "3.8"
+
+services:
+  ueransim-gnb:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ueransim-gnb
+    hostname: ueransim-gnb
+    network_mode: host
+    privileged: true
+    tty: true
+    stdin_open: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ../configs:/configs
+
+  ueransim-ue1:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ueransim-ue1
+    hostname: ueransim-ue1
+    network_mode: host
+    privileged: true
+    tty: true
+    stdin_open: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ../configs:/configs
+    depends_on:
+      - ueransim-gnb
+
+  ueransim-ue2:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ueransim-ue2
+    hostname: ueransim-ue2
+    network_mode: host
+    privileged: true
+    tty: true
+    stdin_open: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ../configs:/configs
+    depends_on:
+      - ueransim-gnb
+
+  ueransim-ue3:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ueransim-ue3
+    hostname: ueransim-ue3
+    network_mode: host
+    privileged: true
+    tty: true
+    stdin_open: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ../configs:/configs
+    depends_on:
+      - ueransim-gnb

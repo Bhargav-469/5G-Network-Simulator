@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>5G Network Slice Isolation Attack Simulator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>5G Network Slice Isolation Attack Simulator</h1>
+
+<!-- ========================= -->
+<!-- System Monitoring -->
+<!-- ========================= -->
+
+<div class="card">
+
+<h2>System Monitoring</h2>
+
+<p><strong>CPU Usage:</strong>
+<span id="cpu">{{ cpu }}</span> %
+</p>
+
+<p><strong>Memory Usage:</strong>
+<span id="memory">{{ memory }}</span> %
+</p>
+
+<p><strong>Bytes Sent:</strong>
+<span id="sent">{{ sent }}</span>
+</p>
+
+<p><strong>Bytes Received:</strong>
+<span id="recv">{{ recv }}</span>
+</p>
+
+</div>
+
+<!-- ========================= -->
+<!-- Slice Status -->
+<!-- ========================= -->
+
+<div class="card">
+
+<h2>Slice Status</h2>
+
+<table>
+
+<tr>
+<th>Slice</th>
+<th>IP Address</th>
+<th>Status</th>
+</tr>
+
+{% for slice in slices %}
+
+<tr>
+
+<td>{{ slice.name }}</td>
+
+<td>{{ slice.ip }}</td>
+
+<td id="status-{{ slice.name }}">
+
+{% if slice.status=="Connected" %}
+
+<span class="connected">{{ slice.status }}</span>
+
+{% elif slice.status=="Degraded" %}
+
+<span class="degraded">{{ slice.status }}</span>
+
+{% else %}
+
+<span class="attack">{{ slice.status }}</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+<!-- ========================= -->
+<!-- Attack Status -->
+<!-- ========================= -->
+
+<div class="card">
+
+<h2>Attack Status</h2>
+
+<div id="attackBox">
+
+{% if attack.attack %}
+
+<p class="attack">Attack Running</p>
+
+<p>
+
+Target Slice :
+<strong>{{ attack.target }}</strong>
+
+</p>
+
+<p>
+
+Started :
+{{ attack.timestamp }}
+
+</p>
+
+{% else %}
+
+<p class="connected">
+
+No Attack Running
+
+</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- Isolation Mode -->
+<!-- ========================= -->
+
+<div class="card">
+
+<h2>Isolation Mode</h2>
+
+<p>
+
+Current Mode :
+
+<strong id="modeText">
+
+{{ mode|capitalize }}
+
+</strong>
+
+</p>
+
+<a href="/mode/strong">
+
+<button class="strong">
+
+Strong Isolation
+
+</button>
+
+</a>
+
+<a href="/mode/weak">
+
+<button class="weak">
+
+Weak Isolation
+
+</button>
+
+</a>
+
+</div>
+
+<!-- ========================= -->
+<!-- Attack Control Panel -->
+<!-- ========================= -->
+
+<div class="card">
+
+<h2>Attack Control Panel</h2>
+
+<a href="/attack/eMBB">
+<button class="embb">Attack eMBB</button>
+</a>
+
+<a href="/attack/URLLC">
+<button class="urllc">Attack URLLC</button>
+</a>
+
+<a href="/attack/IoT">
+<button class="iot">Attack IoT</button>
+</a>
+
+<a href="/stop">
+<button class="stop">Stop Attack</button>
+</a>
+
+</div>
+
+<!-- ========================= -->
+<!-- Charts -->
+<!-- ========================= -->
+
+<div class="card">
+<h2>Live CPU Usage</h2>
+<canvas id="cpuChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Live Latency</h2>
+<canvas id="latencyChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Live Throughput</h2>
+<canvas id="throughputChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Live Packet Loss</h2>
+<canvas id="packetLossChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Live Jitter</h2>
+<canvas id="jitterChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Slice Health</h2>
+<canvas id="healthChart"></canvas>
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
